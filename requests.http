@@ -35,3 +35,5 @@ DELETE {{base}}/{{id}}
 GET https://fakestoreapi.com/products
 Accept: application/json
 
+###
+GET https://pokeapi.co/api/v2/pokemon/pikachu
