@@ -4,9 +4,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class L4FormsApplication {
+public class L6ExternalAPIs {
 
     public static void main(String[] args) {
-        SpringApplication.run(L4FormsApplication.class, args);
+        SpringApplication.run(L6ExternalAPIs.class, args);
     }
 }

@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: l4-game-db
+    container_name: l6-game-db
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
@@ -9,7 +9,7 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - l4_game_data:/var/lib/postgresql/data
+      - l6_game_data:/var/lib/postgresql/data
 
 volumes:
-  l4_game_data:
+  l6_game_data:

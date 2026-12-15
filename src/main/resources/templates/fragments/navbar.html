@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar(activePage)" class="navbar navbar-dark bg-dark">
+    <div class="container d-flex flex-wrap gap-3 justify-content-start">
+        <a class="navbar-brand" th:href="@{/games}">Spelbutiken</a>
+        <ul class="navbar-nav flex-row flex-wrap gap-3">
+            <li class="nav-item">
+                <a class="nav-link" th:classappend="${activePage == 'games' ? 'active' : ''}"
+                   th:href="@{/games}">Spelkatalog</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:classappend="${activePage == 'supplier' ? 'active' : ''}"
+                   th:href="@{/supplier-products}">Övriga produkter</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+</body>
+</html>
