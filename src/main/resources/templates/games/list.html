@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spelkatalog</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <p class="text-uppercase small text-secondary mb-1">L4 · Formulär</p>
+            <h1 class="h2 mb-0">Spelkatalog</h1>
+        </div>
+        <a class="btn btn-primary" th:href="@{/games/new}">Lägg till spel</a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col" th:each="game : ${games}">
+            <article class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <span class="badge text-bg-info mb-2" th:text="${game.genre}">Genre</span>
+                    <h2 class="h5 card-title" th:text="${game.title}">Speltitel</h2>
+                    <p class="card-text text-secondary" th:text="${game.platform}">Plattform</p>
+                    <p class="fw-semibold" th:text="|${#numbers.formatDecimal(game.price, 1, 2)} kr|">149,00 kr</p>
+                    <a class="btn btn-outline-primary btn-sm" th:href="@{/games/{id}(id=${game.id})}">Visa detaljer</a>
+                    <a class="btn btn-outline-secondary btn-sm" th:href="@{/games/{id}/edit(id=${game.id})}">Redigera</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+</body>
+</html>

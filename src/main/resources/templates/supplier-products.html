@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Leverantörsprodukter</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+<body><main class="container py-4"><h1>Leverantörsprodukter</h1><p>Extern katalog – sparas inte i vår databas.</p>
+<div class="alert alert-warning" th:if="${supplierError}" th:text="${supplierError}"></div>
+<p th:if="${supplierError == null and #lists.isEmpty(products)}">Inga produkter hittades.</p>
+<table class="table" th:unless="${#lists.isEmpty(products)}"><thead><tr><th>Titel</th><th>Kategori</th><th>Pris (leverantörens valuta)</th></tr></thead><tbody><tr th:each="product : ${products}"><td th:text="${product.title()}"></td><td th:text="${product.category()}"></td><td th:text="${product.price()}"></td></tr></tbody></table><a th:href="@{/games}">Tillbaka till spelbutiken</a></main></body></html>

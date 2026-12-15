@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${formTitle}">Spelformulär</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<main class="container py-4 form-shell">
+    <a class="btn btn-link px-0" th:href="@{/games}">← Tillbaka till spelkatalogen</a>
+    <div class="card shadow-sm mt-3">
+        <div class="card-body p-4">
+            <p class="text-uppercase small text-secondary mb-1">Spelbutik</p>
+            <h1 class="h2 mb-4" th:text="${formTitle}">Lägg till spel</h1>
+
+            <form th:action="@{${formAction}}" th:object="${gameForm}" method="post">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Titel</label>
+                    <input type="text" th:field="*{title}" class="form-control" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Felmeddelande</div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="genre" class="form-label">Genre</label>
+                        <input type="text" th:field="*{genre}" class="form-control" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}">Felmeddelande</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="platform" class="form-label">Plattform</label>
+                        <input type="text" th:field="*{platform}" class="form-control" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('platform')}" th:errors="*{platform}">Felmeddelande</div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Beskrivning</label>
+                    <textarea th:field="*{description}" class="form-control" rows="4" th:errorclass="is-invalid"></textarea>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Felmeddelande</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="price" class="form-label">Pris (kr)</label>
+                    <input type="number" step="0.01" min="0.01" th:field="*{price}" class="form-control" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Felmeddelande</div>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input type="checkbox" th:field="*{featured}" class="form-check-input">
+                    <label th:for="${#ids.prev('featured')}" class="form-check-label">Markera som utvalt spel</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" th:text="${submitLabel}">Spara</button>
+                <a class="btn btn-outline-secondary" th:href="@{/games}">Avbryt</a>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

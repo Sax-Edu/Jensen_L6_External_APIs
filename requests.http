@@ -1,0 +1,37 @@
+@base = http://localhost:8080/api/games
+@id = 1
+# Ändra id till ett faktiskt ID. Använd en ny testpost vid DELETE.
+GET {{base}}
+Accept: application/json
+
+###
+GET {{base}}/{{id}}
+
+###
+POST {{base}}
+Content-Type: application/json
+
+{"title":"Demo Game","genre":"Adventure","platform":"PC","description":"Test via REST","price":199.00,"featured":false}
+
+###
+PUT {{base}}/{{id}}
+Content-Type: application/json
+
+{"title":"Demo Game","genre":"Adventure","platform":"PC","description":"Test via REST","price":249.00,"featured":false}
+
+###
+POST {{base}}
+Content-Type: application/json
+
+{"title":"Demo Game","genre":"Adventure","platform":"PC","description":"Test via REST","price":-1,"featured":false}
+
+###
+GET {{base}}/999999999
+
+###
+DELETE {{base}}/{{id}}
+
+### Extern katalog
+GET https://fakestoreapi.com/products
+Accept: application/json
+
