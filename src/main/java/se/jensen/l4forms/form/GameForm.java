@@ -52,17 +52,51 @@ public class GameForm {
         return form;
     }
 
-    public String getTitle() { return title; }
-    public String getGenre() { return genre; }
-    public String getPlatform() { return platform; }
-    public String getDescription() { return description; }
-    public BigDecimal getPrice() { return price; }
-    public boolean isFeatured() { return featured; }
+    public String getTitle() {
+        return title;
+    }
 
-    public void setTitle(String title) { this.title = title; }
-    public void setGenre(String genre) { this.genre = genre; }
-    public void setPlatform(String platform) { this.platform = platform; }
-    public void setDescription(String description) { this.description = description; }
-    public void setPrice(BigDecimal price) { this.price = price; }
-    public void setFeatured(boolean featured) { this.featured = featured; }
+    public String getGenre() {
+        return genre;
+    }
+
+    public String getPlatform() {
+        return platform;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public boolean isFeatured() {
+        return featured;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setGenre(String genre) {
+        this.genre = genre;
+    }
+
+    public void setPlatform(String platform) {
+        this.platform = platform;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public void setFeatured(boolean featured) {
+        this.featured = featured;
+    }
 }

@@ -27,15 +27,15 @@ public class GameService {
         return gameRepository.findById(id);
     }
 
-    public Game create(GameRequest form) {
+    public Game create(GameRequest request) {
         Game game = new Game();
-        copyRequestToGame(form, game);
+        copyRequestToGame(request, game);
         return gameRepository.save(game);
     }
 
-    public Optional<Game> update(Long id, GameRequest form) {
+    public Optional<Game> update(Long id, GameRequest request) {
         return gameRepository.findById(id).map(game -> {
-            copyRequestToGame(form, game);
+            copyRequestToGame(request, game);
             return gameRepository.save(game);
         });
     }
@@ -48,12 +48,12 @@ public class GameService {
         }).orElse(false);
     }
 
-    private void copyRequestToGame(GameRequest form, Game game) {
-        game.setTitle(form.title());
-        game.setGenre(form.genre());
-        game.setPlatform(form.platform());
-        game.setDescription(form.description());
-        game.setPrice(form.price());
-        game.setFeatured(form.featured());
+    private void copyRequestToGame(GameRequest request, Game game) {
+        game.setTitle(request.title());
+        game.setGenre(request.genre());
+        game.setPlatform(request.platform());
+        game.setDescription(request.description());
+        game.setPrice(request.price());
+        game.setFeatured(request.featured());
     }
 }
