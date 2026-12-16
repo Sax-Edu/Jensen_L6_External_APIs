@@ -31,9 +31,14 @@ GET {{base}}/999999999
 ###
 DELETE {{base}}/{{id}}
 
-### Extern katalog
+### Externa katalog
 GET https://fakestoreapi.com/products
 Accept: application/json
 
-###
+### Extern detalj
+GET https://fakestoreapi.com/products/1
+Accept: application/json
+
+### Extern Pokemon
 GET https://pokeapi.co/api/v2/pokemon/pikachu
+Accept: application/json

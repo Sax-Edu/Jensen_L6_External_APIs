@@ -17,7 +17,8 @@ public class FakeStoreClient {
     }
 
     public List<ExternalProductDto> findAll() {
-        var products = client.get().uri("/products").retrieve()
+        var products = client.get()
+                .uri("/products").retrieve()
                 .body(new ParameterizedTypeReference<List<ExternalProductDto>>() {
                 });
         if (products == null) throw new IllegalStateException("Empty supplier response");
